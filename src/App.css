@@ -49,3 +49,29 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+.animal-selector {
+  margin-bottom: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.selector-btn {
+  background-color: #444;
+  color: white;
+  border: 2px solid #61dafb;
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.selector-btn.active {
+  background-color: #61dafb;
+  color: #282c34;
+  font-weight: bold;
+}
+
+.selector-btn:hover {
+  opacity: 0.9;
+}

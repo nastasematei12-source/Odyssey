@@ -13,3 +13,8 @@ export const fetchRandomCatUrl = async () => {
     throw error; // Re-aruncăm eroarea pentru a o putea prinde în componentă
   }
 };
+export const fetchRandomDogUrl = async () => {
+  const response = await fetch('https://api.thedogapi.com/v1/images/search');
+  const data = await response.json();
+  return data[0].url;
+};

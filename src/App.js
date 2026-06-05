@@ -1,19 +1,23 @@
 import React, { useState, useEffect } from 'react';
-import { fetchRandomCatUrl } from './catService'; // Importăm funcția nouă
+import { fetchRandomCatUrl, fetchRandomDogUrl } from './catService'; // Importăm și funcția pentru câini
 import './App.css';
 
 function App() {
-  const [catUrl, setCatUrl] = useState('');
+  const [animalUrl, setAnimalUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState(false);
+  
+  // Stare nouă pentru a ști ce animal avem selectat (implicit 'cat')
+  const [animalType, setAnimalType] = useState('cat');
 
-  // Funcția locală care gestionează stările componentei
-  const fetchCat = async () => {
+  // Funcția care aduce animalul în funcție de tipul selectat
+  const fetchAnimal = async (type = animalType) => {
     setLoading(true);
-    setErrorMsg(false); // Resetăm eroarea la fiecare încercare nouă
+    setErrorMsg(false);
     try {
-      const url = await fetchRandomCatUrl();
-      setCatUrl(url);
+      // Decidem ce funcție apelăm în funcție de tip
+      const url = type === 'cat' ? await fetchRandomCatUrl() : await fetchRandomDogUrl();
+      setAnimalUrl(url);
     } catch (error) {
       setErrorMsg(true);
     } finally {
@@ -21,29 +25,54 @@ function App() {
     }
   };
 
-  // Rulează funcția o singură dată la început
   useEffect(() => {
-    fetchCat();
-  }, []);
+    fetchAnimal(animalType);
+  }, [animalType]);
+
+  const handleTypeChange = (type) => {
+    setAnimalType(type);
+  };
 
   return (
     <div className="App">
       <header className="App-header">
-        <h1>🐱 Cat Odyssey</h1>
+        <h1>{animalType === 'cat' ? '🐱 Cat Odyssey' : '🐶 Dog Odyssey'}</h1>
         <p>Proiect ASSIST Learning - Frontend</p>
+        
+        {/* Switch-ul pentru selectarea animalului */}
+        <div className="animal-selector">
+          <button 
+            className={`selector-btn ${animalType === 'cat' ? 'active' : ''}`}
+            onClick={() => handleTypeChange('cat')}
+          >
+            Pisici
+          </button>
+          <button 
+            className={`selector-btn ${animalType === 'dog' ? 'active' : ''}`}
+            onClick={() => handleTypeChange('dog')}
+          >
+            Câini
+          </button>
+        </div>
         
         <div className="image-container">
           {errorMsg && <p className="error-text">Image can't be retrieved</p>}
           {loading ? (
-            <p>Se încarcă pisicuța...</p>
+            <p>Se încarcă {animalType === 'cat' ? 'pisicuța' : 'cățelușul'}...</p>
           ) : (
-            // Afișăm imaginea doar dacă avem un URL valid și nu avem eroare
-            !errorMsg && !!catUrl && <img src={catUrl} alt="Random Cat" className="cat-image" />
+            !errorMsg && !!animalUrl && (
+              <img 
+                src={animalUrl} 
+                alt={`Random ${animalType}`} 
+                className="cat-image" // Poți păstra clasa sau o poți redenumi în animal-image
+              />
+            )
           )}
         </div>
 
-        <button onClick={fetchCat} disabled={loading} className="fetch-button">
-          {loading ? 'Așteaptă...' : 'Vreau altă pisică!'}
+        {/* Text dinamic pe buton */}
+        <button onClick={() => fetchAnimal(animalType)} disabled={loading} className="fetch-button">
+          {loading ? 'Așteaptă...' : animalType === 'cat' ? 'Vreau altă pisică!' : 'Vreau alt cățel!'}
         </button>
       </header>
     </div>
