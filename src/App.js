@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { fetchRandomCatUrl, fetchRandomDogUrl } from './catService'; // Importăm și funcția pentru câini
+import { fetchRandomCatUrl, fetchRandomDogUrl } from './catService';
 import './App.css';
 
 function App() {
@@ -7,15 +7,15 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState(false);
   
-  // Stare nouă pentru a ști ce animal avem selectat (implicit 'cat')
+  
   const [animalType, setAnimalType] = useState('cat');
 
-  // Funcția care aduce animalul în funcție de tipul selectat
+  
   const fetchAnimal = async (type = animalType) => {
     setLoading(true);
     setErrorMsg(false);
     try {
-      // Decidem ce funcție apelăm în funcție de tip
+      
       const url = type === 'cat' ? await fetchRandomCatUrl() : await fetchRandomDogUrl();
       setAnimalUrl(url);
     } catch (error) {
@@ -39,7 +39,7 @@ function App() {
         <h1>{animalType === 'cat' ? '🐱 Cat Odyssey' : '🐶 Dog Odyssey'}</h1>
         <p>Proiect ASSIST Learning - Frontend</p>
         
-        {/* Switch-ul pentru selectarea animalului */}
+        {}
         <div className="animal-selector">
           <button 
             className={`selector-btn ${animalType === 'cat' ? 'active' : ''}`}
@@ -64,13 +64,13 @@ function App() {
               <img 
                 src={animalUrl} 
                 alt={`Random ${animalType}`} 
-                className="cat-image" // Poți păstra clasa sau o poți redenumi în animal-image
+                className="cat-image"
               />
             )
           )}
         </div>
 
-        {/* Text dinamic pe buton */}
+        {}
         <button onClick={() => fetchAnimal(animalType)} disabled={loading} className="fetch-button">
           {loading ? 'Așteaptă...' : animalType === 'cat' ? 'Vreau altă pisică!' : 'Vreau alt cățel!'}
         </button>
